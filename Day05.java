@@ -14,9 +14,8 @@ void main(String[] args) throws Exception {
 long part1(String line) {
     List<String> operations = Arrays.asList(line.replace("[", "").replace("]", "").split(" "));
     Set<Integer> uniqueValues = new HashSet<>(); uniqueValues.add(0);
-    
     for (int i = 0; i < 3; i++) {
-        Set<Integer> nextValues = new HashSet<>();
+        Set<Integer> nextValues = new HashSet<>(uniqueValues);
         for (Integer value : uniqueValues) {
             for (String op : operations) {
                 if (op.equals("bksp")) {
