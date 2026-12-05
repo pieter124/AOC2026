@@ -15,8 +15,7 @@ int minInstructionsPerBarcode(String barcode) {
     int length = barcode.length();
     for (int period = 1; period <= length; period++) {
         String instructions = makeInstructions(barcode, period);
-        String barcodeGuess = repeatAndCut(instructions, length);
-        if (matches(barcode, barcodeGuess))
+        if (matches(barcode, instructions))
             return period;
     }
     return length;
@@ -37,16 +36,11 @@ String makeInstructions(String barcode, int period) {
     return new String(instructions);
 }
 
-String repeatAndCut(String instructions, int length) {
-    int instructionLength = instructions.length();
-    return instructions.repeat(length / instructionLength + 1).substring(0, length);
-}
-
 boolean matches(String barcode, String barcodeGuess) {
     int length = barcode.length();
     for (int i = 0; i < length; i++) {
         char ch = barcode.charAt(i);
-        char guessCh = barcodeGuess.charAt(i);
+        char guessCh = barcodeGuess.charAt(i % barcodeGuess.length());
         if (ch != '?' && ch != guessCh)
             return false;
     }
